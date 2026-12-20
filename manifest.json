@@ -11,7 +11,7 @@
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*"],
-      "js": ["lib/three.min.js", "visualizer.js", "content.js"],
+      "js": ["three.min.js", "visualizer.js", "content.js"],
       "css": ["visualizer.css"],
       "run_at": "document_idle"
     }
