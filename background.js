@@ -55,7 +55,7 @@ async function ensureContent(tabId) {
   if (pong && pong.ok) return true;
   try {
     await chrome.scripting.insertCSS({ target: { tabId }, files: ['visualizer.css'] });
-    await chrome.scripting.executeScript({ target: { tabId }, files: ['lib/three.min.js', 'visualizer.js', 'content.js'] });
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['three.min.js', 'visualizer.js', 'content.js'] });
     await sleep(120);
     return true;
   } catch { return false; }
