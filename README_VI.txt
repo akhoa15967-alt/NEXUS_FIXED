@@ -1,10 +1,9 @@
-NEXUS — FLOATING AUDIO VISUALIZER  (bản 1.1.0 — đã sửa lỗi & hoàn thiện)
+NEXUS — FLOATING AUDIO VISUALIZER  (bản 1.1.1 — đã sửa lỗi đường dẫn thư viện)
 =======================================================================
 Chrome Extension Manifest V3. Yêu cầu: Google Chrome 116 trở lên (Windows).
 
 CÀI ĐẶT (BẢN MỚI)
-1. Giải nén NEXUS_FIXED.zip vào một thư mục cố định (ví dụ D:\NEXUS). Sau khi giải nén phải thấy thư mục NEXUS chứa manifest.json
-   và thư mục lib\ (có three.min.js). Đừng xóa thư mục này sau khi cài.
+1. Giải nén NEXUS_FIXED.zip vào một thư mục cố định (ví dụ D:\NEXUS). Sau khi giải nén phải thấy manifest.json, three.min.js, visualizer.js và các tệp còn lại nằm cùng cấp trong thư mục NEXUS_FIXED. Đừng xóa thư mục này sau khi cài.
 2. Nếu đã cài bản cũ: vào chrome://extensions/ và bấm "Remove" bản cũ (hoặc bấm nút tải lại ⟳ sau khi ghi đè file).
 3. Mở chrome://extensions/ → bật "Developer mode" → "Load unpacked" → chọn thư mục NEXUS (thư mục chứa manifest.json).
 4. Ghim biểu tượng NEXUS lên thanh công cụ (tùy chọn).
@@ -26,10 +25,11 @@ LƯU Ý KỸ THUẬT
 - Fullscreen: overlay được chuyển vào phần tử fullscreen của trang (top layer) nên vẫn hiển thị. Nếu YouTube đưa chính thẻ <video> vào fullscreen
   (hiếm gặp, một số chế độ nhúng) thì trình duyệt không cho phần tử nào khác hiển thị đè lên và overlay sẽ không thấy được.
 - Bloom được mô phỏng bằng sprite phát sáng + additive blending (không dùng post-processing để nhẹ GPU).
-- Three.js r149 đóng gói sẵn trong lib/ (Manifest V3 cấm tải mã từ CDN).
+- Three.js r149 đóng gói sẵn trong thư mục gốc cùng manifest.json (Manifest V3 cấm tải mã từ CDN).
 - Tự giảm chất lượng (độ phân giải → vệt sáng → số hạt) chỉ khi FPS < 35 kéo dài; cấu hình mặc định luôn là chất lượng cao (600 hạt).
 
-NHỮNG GÌ ĐÃ SỬA TRONG BẢN 1.1.0
+NHỮNG GÌ ĐÃ SỬA TRONG BẢN 1.1.1
+- Sửa đường dẫn Three.js trong manifest.json và background.js cho khớp vị trí three.min.js ở thư mục gốc.
 - Phiên capture: hàng đợi tuần tự cho START/STOP, mã phiên (sid) để sự kiện/khung dữ liệu cũ không ảnh hưởng phiên mới, đồng bộ lại khi
   service worker khởi động lại, tạo offscreen trước khi xin stream ID.
 - Âm thanh: không gọi resume() liên tục (tối đa 1 lần/2 giây), xử lý AudioContext suspended/closed, giải phóng track khi kết thúc.
